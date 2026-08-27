@@ -1,0 +1,116 @@
+.category-heading {
+    color: #FFF3C8;
+    border-color: #E5CB90;
+}
+
+.loading-state {
+    color: #FFF3C8;
+}
+
+.spinner {
+    position: relative;
+    width: 48px;
+    height: 48px;
+}
+
+.spinner::before,
+.spinner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    animation: spinDual 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+.spinner::before {
+    border-top-color: #E5CB90;
+    border-bottom-color: #E5CB90;
+}
+
+.spinner::after {
+    border-left-color: #2E4A4F;
+    border-right-color: #2E4A4F;
+    animation-duration: 0.8s;
+    animation-direction: reverse;
+}
+
+@keyframes spinDual {
+    to { transform: rotate(360deg); }
+}
+
+.error-state {
+    color: #FFF3C8;
+}
+
+
+.carousel-track-wrapper {
+    position: relative;
+}
+
+.discover-row {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 1.25rem;
+    padding: 0.75rem 0.25rem;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.discover-row::-webkit-scrollbar {
+    display: none;
+}
+
+.discover-row app-book-card {
+    flex: 0 0 210px;
+    height: 330px;
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: rgba(46, 74, 79, 0.45);
+    border: 1.5px solid #E5CB90;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.carousel-arrow svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    color: #E5CB90;
+    transition: transform 0.2s ease;
+}
+
+.carousel-arrow-left {
+    left: -0.75rem;
+}
+
+.carousel-arrow-right {
+    right: -0.75rem;
+}
+
+.category-section:hover .carousel-arrow {
+    opacity: 1;
+}
+
+.carousel-arrow:hover {
+    background: rgba(46, 74, 79, 0.85);
+}
+
+.carousel-arrow:hover svg {
+    transform: scale(1.15);
+}

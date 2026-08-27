@@ -1,0 +1,20 @@
+{
+  "/api/openlibrary": {
+    "target": "https://openlibrary.org",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api/openlibrary": ""
+    },
+    "logLevel": "info"
+  },
+  "/api/covers": {
+    "target": "https://covers.openlibrary.org",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api/covers": ""
+    },
+    "logLevel": "info"
+  }
+}

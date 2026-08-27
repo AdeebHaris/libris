@@ -1,0 +1,410 @@
+
+.detail-page {
+  background: #34A99D;
+}
+
+.loading-screen,
+.error-screen {
+  color: #FFF3C8;
+}
+
+.spinner-large {
+  position: relative;
+}
+.spinner-large::before, .spinner-large::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 4px solid transparent;
+  border-radius: 50%;
+  animation: spinLargeDual 1.4s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+.spinner-large::before {
+  border-top-color: #E5CB90;
+  border-bottom-color: #E5CB90;
+}
+.spinner-large::after {
+  border-left-color: #2E4A4F;
+  border-right-color: #2E4A4F;
+  animation-duration: 0.9s;
+  animation-direction: reverse;
+}
+@keyframes spinLargeDual {
+  to { transform: rotate(360deg); }
+}
+
+
+
+.cover-card {
+  box-shadow: 0 12px 40px rgba(46,74,79,0.3);
+  border: 3px solid #E5CB90;
+  background: #2E4A4F;
+}
+
+.no-cover-large {
+  background: linear-gradient(135deg, #2E4A4F 0%, #4a7a81 60%, #2E4A4F 100%);
+}
+.no-cover-large p {
+  color: #FFF8EE;
+  font-family: 'Playfair Display', serif;
+}
+
+.action-card {
+  background: #FFF8EE;
+  border: 2px solid #E5CB90;
+}
+
+.btn-add-library {
+  background: #34A99D;
+  color: white;
+}
+.btn-add-library:hover {
+  background: #2E4A4F;
+}
+
+.in-library-badge {
+  background: #2E4A4F;
+  color: #E5CB90;
+}
+
+.section-label {
+  color: #888;
+}
+
+.star {
+  color: #ddd;
+}
+.star:hover,
+.star.filled {
+  color: #FFD166;
+}
+
+.status-select {
+  background: #34A99D;
+  color: white;
+}
+.status-select option {
+  background: white;
+  color: #2E4A4F;
+}
+
+.status-select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.status-select-arrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  font-size: 0.65rem;
+  pointer-events: none;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.status-select-wrapper:hover .status-select-arrow {
+  opacity: 1;
+}
+
+.btn-open-library {
+  background: transparent;
+  border: 1.5px solid #34A99D;
+  color: #34A99D;
+}
+.btn-open-library:hover {
+  background: #34A99D;
+  color: white;
+}
+
+.btn-borrow {
+  background: #E5CB90;
+  color: #2E4A4F;
+}
+.btn-borrow:hover {
+  background: #2E4A4F;
+  color: #E5CB90;
+}
+
+.btn-read-book {
+  background: linear-gradient(135deg, #2E4A4F 0%, #3d636a 100%);
+  color: #E5CB90;
+  border: 1.5px solid #E5CB90;
+  box-shadow: 0 4px 12px rgba(46, 74, 79, 0.15);
+}
+.btn-read-book:hover {
+  background: linear-gradient(135deg, #3d636a 0%, #2E4A4F 100%);
+  box-shadow: 0 6px 16px rgba(46, 74, 79, 0.25);
+  border-color: #E5CB90;
+}
+
+.btn-add-pdf {
+  background: linear-gradient(135deg, #e5cf9e 0%, #d4b878 100%);
+  color: #2E4A4F;
+  border: 1.5px solid #2E4A4F;
+  box-shadow: 0 4px 12px rgba(229, 203, 144, 0.15);
+}
+.btn-add-pdf:hover {
+  background: linear-gradient(135deg, #d4b878 0%, #e5cf9e 100%);
+  box-shadow: 0 6px 16px rgba(229, 203, 144, 0.25);
+}
+
+.btn-track-pages {
+  border-color: #34A99D;
+  color: #34A99D;
+}
+.btn-track-pages:hover {
+  background: #34A99D;
+  color: white;
+}
+
+.pages-input {
+  background: #f0ebe0;
+  border-color: #E5CB90;
+  color: #2E4A4F;
+}
+.pages-input:focus {
+  border-color: #34A99D;
+}
+
+.pages-sep {
+  color: #888;
+}
+
+.detail-progress-track {
+  background: #e8e0d4;
+}
+.detail-progress-fill {
+  background: linear-gradient(90deg, #34A99D, #E5CB90);
+}
+
+.progress-meta {
+  color: #888;
+}
+.time-est {
+  color: #34A99D;
+  position: relative;
+  cursor: help;
+  text-decoration: underline dotted #34A99D;
+  text-underline-offset: 3px;
+}
+
+.time-est::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  transform: translateY(4px);
+  background: #2E4A4F;
+  color: #FFF8EE;
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid #E5CB90;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(46, 74, 79, 0.25);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 50;
+}
+
+.time-est::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 2px);
+  right: 14px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #2E4A4F transparent transparent transparent;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  transform: translateY(4px);
+  z-index: 51;
+}
+
+.time-est:hover::after,
+.time-est:hover::before {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dates-section {
+  background: #f0ebe0;
+  border-color: #E5CB90;
+}
+.date-row {
+  color: #555;
+}
+.date-label {
+  color: #888;
+}
+.date-value {
+  color: #2E4A4F;
+}
+.highlight-row .date-label,
+.highlight-row .date-value {
+  color: #34A99D;
+}
+
+.toast {
+  background: #2E4A4F;
+  color: #E5CB90;
+  animation: fadeInUp 0.3s ease, fadeOut 0.4s ease 2.1s forwards;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+
+.series-tag {
+  color: #E5CB90;
+}
+
+.book-title {
+  font-family: 'Playfair Display', serif;
+  color: #FFF3C8;
+}
+
+.book-authors {
+  color: #FFF8EE;
+}
+
+.chip-year {
+  background: #fff3cd;
+  color: #7a5c00;
+}
+.chip-editions {
+  background: #e8f4f8;
+  color: #2E4A4F;
+}
+
+.divider {
+  border-color: #E5CB90;
+}
+
+.shimmer-line {
+  background: linear-gradient(90deg, #ede8df 25%, #f7f3ec 50%, #ede8df 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  color: #FFF3C8;
+  border-color: #E5CB90;
+}
+
+.description-text {
+  color: #FFF8EE;
+}
+
+.first-sentence {
+  border-color: #34A99D;
+  background: #eaf7f6;
+  color: #2E4A4F;
+}
+
+.tag {
+  background: #FFF8EE;
+  border-color: #E5CB90;
+  color: #2E4A4F;
+}
+.tag:hover {
+  background: #E5CB90;
+  color: #2E4A4F;
+}
+
+.tag-place {
+  border-color: #34A99D;
+  color: #34A99D;
+}
+.tag-place:hover {
+  background: #34A99D;
+  color: white;
+}
+
+.tag-time {
+  border-color: #9b8ea0;
+  color: #6b5b72;
+}
+.tag-time:hover {
+  background: #9b8ea0;
+  color: white;
+}
+
+.tag-lang {
+  border-color: #adb5bd;
+  color: #555;
+}
+
+.tag-more {
+  border-color: #bbb;
+  color: #888;
+}
+
+.notes-textarea {
+  background: #FFF8EE;
+  border-color: #E5CB90;
+  color: #2E4A4F;
+  resize: vertical;
+}
+.notes-textarea:focus {
+  border-color: #E5CB90;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(229, 203, 144, 0.3);
+}
+
+.btn-save-notes {
+  background: #E5CB90;
+  color: #2E4A4F;
+  border: none;
+}
+.btn-save-notes:hover {
+  background: #34A99D;
+  color: white;
+}
+
+.notes-display-card {
+  background: #FFF8EE;
+  border-color: #E5CB90;
+  box-shadow: 0 4px 12px rgba(46, 74, 79, 0.05);
+}
+
+.notes-display-text {
+  color: #2E4A4F;
+  font-style: italic;
+  font-family: 'Georgia', serif;
+}
+
+.btn-edit-notes {
+  background: transparent;
+  border: 1.5px solid #34A99D;
+  color: #34A99D;
+}
+.btn-edit-notes:hover {
+  background: #34A99D;
+  color: white;
+}
+
+.btn-cancel-notes {
+  background: transparent;
+  border: 1.5px solid #888;
+  color: #555;
+}
+.btn-cancel-notes:hover {
+  background: #888;
+  color: white;
+}
+

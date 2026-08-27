@@ -1,0 +1,202 @@
+<div class="add-book-container">
+
+    <h1 class="page-title">
+        Add New Book
+    </h1>
+
+    @if (errorMsg()) {
+        <div class="error-banner">
+            {{ errorMsg() }}
+        </div>
+    }
+
+    <form
+        [formGroup]="bookForm"
+        (ngSubmit)="addBook()"
+        class="book-form ">
+
+        <div class="form-group">
+
+            <label>Book Title</label>
+
+            <input
+                type="text"
+                formControlName="title">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Author</label>
+
+            <input
+                type="text"
+                formControlName="author">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Cover Image URL</label>
+
+            <input
+                type="text"
+                formControlName="cover">
+
+        </div>
+
+        <div class="two-column">
+
+            <div class="form-group">
+
+                <label>Genre</label>
+
+                <input
+                    type="text"
+                    formControlName="genre">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Published Year</label>
+
+                <input
+                    type="number"
+                    formControlName="year">
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Total Pages</label>
+
+            <input
+                type="number"
+                formControlName="total_pages">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Status</label>
+            <div class="select-wrapper">
+                <select formControlName="status">
+
+                <option>Want to Read</option>
+                <option>Reading</option>
+                <option>Read</option>
+
+            </select>
+
+            </div>
+            
+        </div>
+        <div class="form-group">
+            <label>Book PDF (optional)</label>
+
+            <div class="flex items-center justify-center p-5 border-2 border-dashed border-[#E5CB90] rounded-[10px] bg-[#FFFDF9] cursor-pointer transition-all duration-200 ease-in-out min-h-[80px] text-center hover:border-[#34A99D] hover:bg-[#FAF7F0] hover:shadow-[0_4px_12px_rgba(52,169,157,0.08)]" (click)="pdfInput.click()">
+                @if (selectedPdfFile) {
+                <span class="text-[#2e4a4f] font-semibold text-[0.95rem]">{{ selectedPdfFile.name }}</span>
+                } @else {
+                <span class="text-gray-400 font-medium text-[0.95rem]">Click to upload a PDF file</span>
+                }
+            </div>
+
+            <input
+                #pdfInput
+                type="file"
+                accept=".pdf"
+                style="display: none"
+                (change)="onPdfSelected($event)">
+
+            @if (pdfUploadStatus === 'uploading') {
+                <p class="mt-2 text-[0.8rem] font-semibold text-center text-[#34A99D] animate-pulse">Uploading PDF...</p>
+            }
+            @if (pdfUploadStatus === 'done') {
+                <p class="mt-2 text-[0.8rem] font-semibold text-center text-[#2B8D84]">PDF uploaded!</p>
+            }
+            @if (pdfUploadStatus === 'error') {
+                <p class="mt-2 text-[0.8rem] font-semibold text-center text-red-500">PDF upload failed. Book was still saved.</p>
+            }
+            </div>
+
+
+        <button type="submit">
+
+            Add Book
+
+        </button>
+
+    </form>
+
+    <h2 class="preview-title">
+    Live Preview
+</h2>
+
+<div class="preview-card">
+
+    <div class="cover-section">
+
+        <img
+            [src]="bookForm.value.cover || 'https://placehold.co/180x260?text=No+Cover'"
+            alt="Book Cover">
+
+    </div>
+
+    <div class="book-details">
+
+        <h2 class="book-title">
+            {{ bookForm.value.title || 'Book Title' }}
+        </h2>
+
+        <p class="book-author">
+            by {{ bookForm.value.author || 'Author Name' }}
+        </p>
+
+        <div class="book-meta">
+
+            <span class="status">
+                {{ bookForm.value.status }}
+            </span>
+
+          
+
+        </div>
+
+        <div class="info-row py-4 flex justify-between ">
+
+            <span class="label">Genre</span>
+
+            <span>
+                {{ bookForm.value.genre || 'Unknown' }}
+            </span>
+
+        </div>
+        <div class="info-row py-4 flex justify-between">
+
+            <span class="label">Year of Release</span>
+
+            <span>
+                {{ bookForm.value.year || 'Unknown' }}
+            </span>
+
+        </div>
+
+        <div class="info-row py-4 flex justify-between">
+
+            <span class="label">Total Pages</span>
+
+            <span>
+                {{ bookForm.value.total_pages || 'Unknown' }}
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
