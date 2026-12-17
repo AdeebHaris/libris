@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/openlibrary/(.*)",
+      "destination": "https://openlibrary.org/$1"
+    },
+    {
+      "source": "/api/covers/(.*)",
+      "destination": "https://covers.openlibrary.org/$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
