@@ -1,6 +1,9 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 
-export const BACKEND_URL = 'http://localhost:8000';
+export const BACKEND_URL =
+  typeof window !== 'undefined' && window.location.hostname === 'localhost'
+    ? 'http://localhost:8000'
+    : 'https://libris-njal.onrender.com';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   if (!req.url.startsWith(BACKEND_URL)) {
