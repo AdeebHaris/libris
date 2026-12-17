@@ -62,7 +62,7 @@ export class Login {
         this.isSubmitting.set(false);
         this.errorMsg.set('');
         this.successMsg.set('');
-        this.router.navigate(['/library']);
+        this.router.navigate(['/discover']);
       },
       error: () => {
         this.isSubmitting.set(false);
