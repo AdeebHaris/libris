@@ -17,6 +17,7 @@ class AIService:
             )
 
         context_info = f"From the book: '{request_data.book_title}'" if request_data.book_title else "Standalone passage"
+        escaped_text = request_data.text.replace('"', '\\"')
 
         prompt = f"""
                 You are an expert literary assistant helping readers digest difficult, complex, or archaic English literature.
@@ -33,7 +34,7 @@ class AIService:
 
                 Strict JSON Output Format:
                 {{
-                "original_text": "{request_data.text.replace('"', '\\"')}",
+                "original_text": "{escaped_text}",
                 "simplified_text": "Modern clear version of the text...",
                 "summary": "Key takeaway in 1-2 sentences...",
                 "key_vocabulary": [
