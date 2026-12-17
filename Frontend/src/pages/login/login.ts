@@ -20,6 +20,7 @@ export class Login {
   successMsg = signal('');
   showLoginPassword = signal(false);
   showSignupPassword = signal(false);
+  isSubmitting = signal(false);
   loginForm: FormGroup;
   signupForm: FormGroup;
 
@@ -44,20 +45,27 @@ export class Login {
     this.isLoginMode.set(!this.isLoginMode());
     this.errorMsg.set('');
     this.successMsg.set('');
+    this.showLoginPassword.set(false);
+    this.showSignupPassword.set(false);
+    this.loginForm.reset();
+    this.signupForm.reset();
   }
 
   onLogin(): void {
-    if (this.loginForm.invalid) {
+    if (this.loginForm.invalid || this.isSubmitting()) {
       return;
     }
+    this.isSubmitting.set(true);
     const { name, password } = this.loginForm.value;
     this.authService.login(name, password).subscribe({
       next: () => {
+        this.isSubmitting.set(false);
         this.errorMsg.set('');
         this.successMsg.set('');
         this.router.navigate(['/library']);
       },
       error: () => {
+        this.isSubmitting.set(false);
         this.successMsg.set('');
         this.errorMsg.set('Invalid username or password');
       }
@@ -65,18 +73,22 @@ export class Login {
   }
 
   onSignup(): void {
-    if (this.signupForm.invalid) {
+    if (this.signupForm.invalid || this.isSubmitting()) {
       return;
     }
+    this.isSubmitting.set(true);
     const { name, email, password } = this.signupForm.value;
     this.authService.signup(name, email, password).subscribe({
       next: () => {
+        this.isSubmitting.set(false);
         this.signupForm.reset();
+        this.loginForm.reset();
         this.isLoginMode.set(true);
         this.errorMsg.set('');
         this.successMsg.set('Account created! Please sign in.');
       },
       error: (err) => {
+        this.isSubmitting.set(false);
         this.successMsg.set('');
         let msg = 'Username is already registered';
         const detail = err?.error?.detail;
